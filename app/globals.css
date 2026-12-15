@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The game has one fixed, bright look, so we tell the browser not to apply dark-mode form styles. */
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: theme("colors.canvas.DEFAULT");
+}
+
+/* Respect "reduce motion": pieces still appear and tiles still tilt, they just don't bounce or spin. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
